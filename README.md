@@ -15,16 +15,19 @@ From a real scan of W3C's deliberately inaccessible
 > **Automated first pass. Not legal advice or a compliance certification.**
 >
 > ## Summary
-> 42 errors, 79 warnings (after merging duplicates)
+> 40 errors, 79 warnings, 2 need a human check (after merging duplicates)
 >
 > ## Errors
 > | Count | Problem | Who it affects | Fix |
 > |---|---|---|---|
 > | 29 | Images have no `alt` attribute | Screen reader users miss the content | Describe each image; use `alt=""` for decoration |
 > | 7 | Image links have no name, e.g. `#home > a` | Screen reader users cannot tell where a link goes | Give the image `alt` text naming the destination |
-> | 4 | Text contrast too low, e.g. `<b>Free Penguins</b>` | Low-vision users cannot read it | Darken the text or lighten the background |
+> | 2 | Text contrast too low, e.g. `<b>Free Penguins</b>` | Low-vision users cannot read it | Darken the text or lighten the background |
 > | 1 | `<select>` has no label | Screen reader users do not know what they are choosing | Add a `<label>` |
 > | 1 | `<html>` has no `lang` | Screen readers may use the wrong pronunciation | `<html lang="en">` |
+>
+> ## Needs a human check
+> 2 menu links sit on a background image, so contrast could not be measured.
 >
 > ## What this scan does NOT cover
 > Reading order, whether alt text is accurate, and real assistive-technology

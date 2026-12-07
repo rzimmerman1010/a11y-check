@@ -40,7 +40,16 @@ including what it can't see, not to re-derive WCAG rules by hand.
 3. **Parse the JSON output.** Each issue has `type` (`error` | `warning` |
    `notice`), `runner` (`htmlcs` | `axe`), `code` (htmlcs: WCAG criterion, e.g.
    `WCAG2AA.Principle1.Guideline1_1.1_1_1.H37`; axe: rule id, e.g. `image-alt`), `message`, `context` (the
-   offending HTML snippet), and `selector`.
+   offending HTML snippet), `selector`, and `runnerExtras`.
+
+   **`runnerExtras.needsFurtherReview: true` means unproven**, even when `type`
+   is `error` (common for text over images, gradients or transparency). Do not
+   count these as errors. Report them under "Needs a human check". The one
+   exception: if the other runner reports the same element and problem as an
+   `error` with a measured result, it is a confirmed error.
+   Each item is counted in one bucket only: a warning about an element and
+   problem already under "Needs a human check" is not counted again. The
+   summary gives one warnings total, including best-practice ones.
 
    Both runners often report the same defect. Merge issues that share an
    element and a problem **before** counting, so totals are not inflated.
@@ -66,12 +75,16 @@ including what it can't see, not to re-derive WCAG rules by hand.
    **Automated first pass. Not legal advice or a compliance certification.**
 
    ## Summary
-   - X errors, Y warnings (after merging duplicates)
+   - X errors, Y warnings, Z need a human check (after merging duplicates)
 
    ## Errors (fix these — likely WCAG violations)
    For each: what's wrong, the element (`selector` + trimmed `context`), why it
    matters for real users (e.g. "screen reader users can't tell this button's
    purpose"), and the concrete fix.
+
+   ## Needs a human check
+   Items the scanner could not measure. Say how to check each (for contrast:
+   a color picker on the worst spot behind the text). Not confirmed failures.
 
    ## Warnings
    Brief list — lower priority, often needs human judgment (pa11y flags these
